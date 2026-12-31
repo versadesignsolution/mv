@@ -1,0 +1,647 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f3ef">
+  <meta name="description" content="Thoughtfully chosen phones, honest prices, and people who know their stuff. Shop new, refurbished, and pre-loved at Goodphone.">
+  <title>VENUS VENTURES - Quality and Affordable phones Joint</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --ink: #1d2925;
+      --muted: #68736d;
+      --paper: #f5f3ef;
+      --white: #fffefa;
+      --green: #315d4c;
+      --green-dark: #244638;
+      --lime: #d8ee8b;
+      --line: #e7e5de;
+      --orange: #e78b62;
+      --serif: Georgia, "Times New Roman", serif;
+      --sans: "DM Sans", sans-serif;
+      --display: "Manrope", sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; color: var(--ink); background: var(--paper); font-family: var(--sans); -webkit-font-smoothing: antialiased; }
+    button, input, select { font: inherit; }
+    button, a { -webkit-tap-highlight-color: transparent; }
+    a { color: inherit; text-decoration: none; }
+    .announcement { min-height: 34px; display: flex; align-items: center; justify-content: center; padding: 7px 18px; background: var(--green); color: #fff; font-size: 11px; letter-spacing: .035em; text-align: center; }
+    .announcement strong { color: var(--lime); font-weight: 700; }
+    .site-header { position: sticky; top: 0; z-index: 20; background: rgba(245,243,239,.94); backdrop-filter: blur(14px); border-bottom: 1px solid rgba(29,41,37,.08); }
+    .header-inner { max-width: 1240px; height: 76px; padding: 0 34px; margin: auto; display: flex; align-items: center; gap: 38px; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; flex-shrink: 0; font-family: var(--display); font-size: 21px; font-weight: 800; letter-spacing: -.075em; }
+    .brand-mark { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 9px 9px 9px 3px; background: var(--green); color: var(--lime); font-size: 16px; }
+    .main-nav { display: flex; align-items: center; gap: 28px; font-size: 12px; color: #45534c; }
+    .main-nav a { transition: color .2s; }
+    .main-nav a:hover { color: var(--green); }
+    .header-actions { margin-left: auto; display: flex; align-items: center; gap: 18px; }
+    .icon-button { position: relative; width: 36px; height: 36px; display: grid; place-items: center; padding: 0; color: var(--ink); background: transparent; border: 0; cursor: pointer; }
+    .icon-button svg { width: 19px; height: 19px; stroke: currentColor; fill: none; stroke-width: 1.7; }
+    .cart-count { position: absolute; top: 0; right: -3px; width: 17px; height: 17px; display: grid; place-items: center; border-radius: 50%; background: var(--lime); font-size: 9px; font-weight: 700; }
+    .menu-toggle { display: none; }
+    .hero { max-width: 1240px; min-height: 548px; padding: 52px 34px 66px; margin: auto; display: grid; grid-template-columns: 1.04fr .96fr; align-items: center; gap: 34px; }
+    .hero-copy { padding: 0 0 7px 5px; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; color: var(--green); text-transform: uppercase; letter-spacing: .14em; font-size: 10px; font-weight: 700; }
+    .eyebrow::before { content: ""; width: 22px; height: 1px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 540px; margin: 20px 0 18px; font-family: var(--display); font-weight: 600; font-size: clamp(45px, 6vw, 75px); line-height: .99; letter-spacing: -.075em; }
+    h1 em { color: var(--green); font-family: var(--serif); font-weight: 400; letter-spacing: -.07em; }
+    .hero-copy > p { max-width: 400px; margin-bottom: 26px; color: var(--muted); font-size: 14px; line-height: 1.8; }
+    .button { display: inline-flex; min-height: 46px; align-items: center; justify-content: center; gap: 12px; padding: 0 20px; border: 1px solid var(--green); border-radius: 4px; background: var(--green); color: white; font-size: 12px; font-weight: 600; cursor: pointer; transition: background .2s, transform .2s; }
+    .button:hover { background: var(--green-dark); transform: translateY(-1px); }
+    .button svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; }
+    .text-link { margin-left: 18px; color: var(--green); font-size: 12px; font-weight: 600; }
+    .hero-note { display: flex; align-items: center; gap: 10px; margin-top: 38px; color: var(--muted); font-size: 11px; }
+    .avatar-stack { display: flex; padding-left: 5px; }
+    .avatar { width: 25px; height: 25px; margin-left: -5px; display: grid; place-items: center; border: 2px solid var(--paper); border-radius: 50%; background: #ded7c9; color: #38463e; font-size: 9px; font-weight: 700; }
+    .avatar:nth-child(2) { background: #e9bba2; }.avatar:nth-child(3) { background: #b8c8b3; }
+    .hero-art { position: relative; min-height: 425px; display: grid; place-items: center; overflow: hidden; border-radius: 3px; background: #e6e8dc; }
+    .hero-art::before { content: ""; position: absolute; width: 330px; height: 330px; top: 43px; right: 28px; border-radius: 50%; background: #d7e0c8; }
+    .hero-art::after { content: "GOOD TECH. GOOD FEELING."; position: absolute; left: 24px; bottom: 22px; color: #667263; font-size: 9px; letter-spacing: .17em; font-weight: 700; }
+    .hero-phone { position: relative; z-index: 2; width: 203px; height: 370px; padding: 8px; transform: rotate(8deg) translate(3px, 4px); border: 2px solid rgba(255,255,255,.76); border-radius: 34px; background: #25332d; box-shadow: 16px 29px 46px #28352b42, inset 0 0 0 2px #1a2420; }
+    .hero-phone-screen { position: relative; width: 100%; height: 100%; overflow: hidden; border-radius: 26px; background: linear-gradient(145deg,#ecb898 4%,#e6a87c 38%,#6c8062 39%,#345c4e 100%); }
+    .hero-phone-screen::before { content: ""; position: absolute; width: 175px; height: 220px; left: 7px; bottom: -26px; border-radius: 55% 45% 0 0; transform: rotate(-24deg); background: linear-gradient(145deg,#6e8b60,#263f37); }
+    .hero-phone-screen::after { content: ""; position: absolute; width: 100px; height: 170px; right: -13px; bottom: -10px; border-radius: 50% 50% 0 0; transform: rotate(20deg); background: linear-gradient(145deg,#91a57a,#47634f); }
+    .phone-island { position: absolute; z-index: 3; top: 9px; left: 50%; width: 63px; height: 17px; transform: translateX(-50%); border-radius: 12px; background: #1d2925; }
+    .screen-time { position: absolute; z-index: 2; top: 51px; left: 0; width: 100%; text-align: center; color: #fff9ef; font-family: var(--display); font-size: 39px; font-weight: 500; letter-spacing: -.07em; }
+    .phone-back { position: absolute; z-index: 1; width: 185px; height: 338px; margin: 44px 0 0 213px; transform: rotate(-10deg); border: 2px solid rgba(255,255,255,.8); border-radius: 31px; background: linear-gradient(145deg,#d8ded0,#aebca7); box-shadow: 7px 20px 36px #28352b28; }
+    .camera-bump { position: absolute; top: 12px; left: 12px; width: 78px; height: 78px; border: 1px solid #a4ad9e; border-radius: 22px; background: #d3d9ca; }
+    .lens { position: absolute; width: 26px; height: 26px; border: 4px solid #59695f; border-radius: 50%; background: radial-gradient(circle at 35% 30%,#a7b7ad,#26352d 55%); }
+    .lens.one { top: 7px; left: 7px; }.lens.two { top: 7px; right: 7px; }.lens.three { bottom: 7px; left: 7px; }
+    .flash { position: absolute; right: 14px; bottom: 14px; width: 8px; height: 8px; border-radius: 50%; background: #f2ead7; }
+    .hero-sticker { position: absolute; z-index: 3; right: 19px; bottom: 54px; width: 88px; height: 88px; display: grid; place-items: center; transform: rotate(8deg); border-radius: 50%; background: var(--lime); color: var(--green-dark); text-align: center; font-size: 10px; font-weight: 700; line-height: 1.4; }
+    .hero-sticker span { display: block; font-family: var(--serif); font-size: 22px; font-weight: 400; }
+    .benefit-strip { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #f9f8f4; }
+    .benefits { max-width: 1172px; min-height: 80px; padding: 18px 20px; margin: auto; display: grid; grid-template-columns: repeat(4,1fr); align-items: center; }
+    .benefit { display: flex; align-items: center; justify-content: center; gap: 11px; color: #49574f; font-size: 11px; }
+    .benefit + .benefit { border-left: 1px solid var(--line); }
+    .benefit-icon { width: 30px; height: 30px; display: grid; place-items: center; border-radius: 50%; background: #e9eee2; color: var(--green); }
+    .benefit-icon svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+    .benefit strong { display: block; margin-bottom: 3px; color: var(--ink); font-size: 11px; }
+    .section { max-width: 1240px; padding: 91px 34px; margin: auto; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 20px; margin-bottom: 30px; }
+    .section-head h2 { margin: 11px 0 0; font-family: var(--display); font-size: clamp(30px,4vw,42px); font-weight: 600; letter-spacing: -.065em; }
+    .section-head p { margin: 10px 0 0; color: var(--muted); font-size: 12px; }
+    .all-link { display: inline-flex; align-items: center; gap: 8px; padding-bottom: 4px; color: var(--green); font-size: 11px; font-weight: 700; white-space: nowrap; }
+    .all-link span { font-size: 17px; }
+    .category-row { display: flex; gap: 8px; margin-bottom: 24px; overflow-x: auto; scrollbar-width: none; }
+    .category-row::-webkit-scrollbar { display:none; }
+    .filter-chip { flex-shrink: 0; padding: 9px 15px; border: 1px solid #deded6; border-radius: 30px; background: transparent; color: #67716b; font-size: 11px; cursor: pointer; transition: all .2s; }
+    .filter-chip:hover, .filter-chip.active { border-color: var(--green); background: var(--green); color: white; }
+    .product-tools { display: flex; align-items: center; justify-content: space-between; gap: 15px; margin: -7px 0 20px; }
+    .search-box { position: relative; width: min(290px, 100%); }
+    .search-box svg { position: absolute; top: 50%; left: 12px; width: 15px; height: 15px; transform: translateY(-50%); fill:none; stroke:#7d8781; stroke-width:1.8; }
+    .search-box input { width: 100%; height: 37px; padding: 0 12px 0 36px; border: 1px solid var(--line); border-radius: 3px; outline: 0; background: #fbfaf7; color: var(--ink); font-size: 11px; }
+    .search-box input:focus { border-color: var(--green); }
+    .sort-select { height: 37px; padding: 0 30px 0 10px; border: 1px solid var(--line); border-radius: 3px; background: #fbfaf7; color: #5f6b63; font-size: 11px; }
+    .product-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .product-card { min-width: 0; }
+    .product-image { position: relative; height: 255px; display: grid; place-items: center; overflow: hidden; border-radius: 3px; background: #eeece6; }
+    .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform .45s; }
+    .product-card:hover .product-image img { transform: scale(1.045); }
+    .product-badge { position: absolute; top: 12px; left: 12px; z-index: 1; padding: 6px 9px; border-radius: 2px; background: #fffefa; color: var(--green); font-size: 9px; font-weight: 700; letter-spacing: .03em; }
+    .product-badge.sale { background: var(--green); color: #fff; }
+    .heart-button { position: absolute; top: 10px; right: 10px; width: 31px; height: 31px; display: grid; place-items: center; border: 0; border-radius: 50%; background: rgba(255,254,250,.9); color: #48544c; cursor: pointer; }
+    .heart-button svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 1.6; }
+    .heart-button.liked { color: #bb5d4c; }
+    .heart-button.liked svg { fill: #bb5d4c; }
+    .product-info { padding: 14px 2px 0; }
+    .product-brand { margin-bottom: 5px; color: #7a837d; font-size: 9px; text-transform: uppercase; letter-spacing: .11em; font-weight: 700; }
+    .product-name { margin-bottom: 7px; font-family: var(--display); font-size: 15px; font-weight: 700; letter-spacing: -.035em; }
+    .product-detail { margin-bottom: 11px; color: #78817a; font-size: 10px; }
+    .rating { display: flex; align-items: center; gap: 5px; margin-bottom: 12px; font-size: 10px; }
+    .stars { color: #bd8051; letter-spacing: 1px; font-size: 10px; }
+    .rating-count { color: #89918b; }
+    .product-bottom { display: flex; align-items: center; justify-content: space-between; gap: 5px; }
+    .price { font-family: var(--display); font-size: 16px; font-weight: 700; letter-spacing: -.04em; }
+    .old-price { margin-left: 5px; color: #9ba09b; font-size: 10px; text-decoration: line-through; }
+    .add-button { width: 33px; height: 33px; display: grid; place-items: center; border: 1px solid #d7ddd4; border-radius: 50%; background: transparent; color: var(--green); cursor: pointer; transition: all .2s; }
+    .add-button:hover { background: var(--green); color: white; border-color: var(--green); }
+    .add-button svg { width: 15px; height: 15px; fill:none; stroke:currentColor; stroke-width:1.8; }
+    .no-results { grid-column: 1/-1; padding: 48px 15px; color: var(--muted); text-align: center; font-size: 13px; }
+    .story-band { display: grid; grid-template-columns: 1fr 1fr; min-height: 420px; background: #e9e9df; }
+    .story-copy { max-width: 620px; padding: 72px max(34px, calc((100vw - 1172px) / 2)); padding-right: 56px; justify-self: end; align-self: center; }
+    .story-copy h2 { margin: 15px 0; font-family: var(--display); font-size: clamp(34px,4vw,50px); font-weight: 600; line-height: 1.04; letter-spacing: -.07em; }
+    .story-copy p { max-width: 390px; margin-bottom: 22px; color: #657067; font-size: 13px; line-height: 1.85; }
+    .story-art { position: relative; min-height: 360px; display: grid; place-items: center; overflow: hidden; background: #d5dfce; }
+    .story-art::before { content:""; position:absolute; width:300px; height:300px; border-radius:50%; background:#c0d1b8; }
+    .story-card { position:relative; z-index:1; width:230px; height:290px; padding:22px; transform:rotate(-7deg); border:1px solid #fff9; background:linear-gradient(145deg,#f6f3e8,#e9e5d7); box-shadow:12px 21px 40px #34453124; }
+    .story-card::before { content:""; position:absolute; width:115px; height:225px; left:57px; top:26px; border:6px solid #34473c; border-radius:25px; background:linear-gradient(160deg,#edbc8e 10%,#e4a675 38%,#527560 39%,#314a3e); box-shadow:0 9px 24px #28392f3d; }
+    .story-card::after { content:"LOOKS GOOD. WORKS LIKE NEW."; position:absolute; left:17px; bottom:16px; color:#536052; font-size:8px; letter-spacing:.1em; font-weight:700; }
+    .story-note { position:absolute; right:13%; bottom:17%; z-index:2; padding:12px 15px; transform:rotate(5deg); background:var(--lime); color:var(--green-dark); font-family:var(--serif); font-size:16px; }
+    .reviews-section { padding-top: 78px; padding-bottom: 80px; }
+    .reviews-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 30px; }
+    .review-card { padding: 23px; border: 1px solid var(--line); border-radius: 3px; background: #fbfaf7; }
+    .review-card blockquote { min-height: 68px; margin: 13px 0 20px; color: #46534b; font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+    .review-person { display:flex; align-items:center; gap:10px; color:#78817a; font-size:10px; }
+    .review-avatar { width:30px; height:30px; display:grid; place-items:center; border-radius:50%; background:#e4c9ae; color:#445449; font-weight:700; }
+    .review-card:nth-child(2) .review-avatar { background:#c8d6bd; }.review-card:nth-child(3) .review-avatar { background:#ddc4c3; }
+    .review-person strong { display:block; margin-bottom:3px; color:var(--ink); font-size:11px; }
+    .newsletter { padding: 57px 25px; background: var(--green); color: white; text-align: center; }
+    .newsletter .eyebrow { color: var(--lime); }
+    .newsletter h2 { margin: 13px 0 8px; font-family:var(--display); font-size:clamp(27px,4vw,38px); letter-spacing:-.06em; }
+    .newsletter p { margin:0 0 22px; color:#d0dbd1; font-size:12px; }
+    .newsletter-form { width:min(420px,100%); display:flex; gap:7px; margin:auto; }
+    .newsletter-form input { flex:1; min-width:0; height:44px; padding:0 13px; border:1px solid #ffffff55; border-radius:3px; outline:0; background:#ffffff12; color:#fff; font-size:11px; }
+    .newsletter-form input::placeholder { color:#d3ded5; }
+    .newsletter-form button { padding:0 15px; border:0; border-radius:3px; background:var(--lime); color:var(--green-dark); font-size:11px; font-weight:700; cursor:pointer; }
+    .newsletter-message { min-height:16px; margin:10px 0 0 !important; color:var(--lime) !important; font-size:11px !important; }
+    .footer { padding: 48px 34px 20px; background: #202d27; color: #dbe1da; }
+    .footer-inner { max-width:1172px; margin:auto; }
+    .footer-top { display:grid; grid-template-columns:1.7fr repeat(3,1fr); gap:36px; padding-bottom:39px; }
+    .footer .brand { color:#fff; }
+    .footer-about p { max-width:240px; margin:14px 0 0; color:#aeb9b0; font-size:11px; line-height:1.8; }
+    .footer-column h3 { margin:4px 0 15px; color:#fff; font-size:11px; }
+    .footer-column a { display:block; width:max-content; margin:0 0 11px; color:#b9c3bb; font-size:10px; transition:color .2s; }
+    .footer-column a:hover { color:var(--lime); }
+    .footer-bottom { min-height:48px; display:flex; align-items:center; justify-content:space-between; gap:15px; border-top:1px solid #ffffff20; color:#aeb9b0; font-size:9px; }
+    .payment-list { display:flex; gap:7px; }
+    .payment-list span { padding:5px 7px; border:1px solid #ffffff2b; border-radius:2px; color:#d3dbd4; font-size:8px; }
+    .cart-overlay { position:fixed; z-index:40; inset:0; visibility:hidden; background:#14201966; opacity:0; transition:opacity .25s,visibility .25s; }
+    .cart-overlay.open { visibility:visible; opacity:1; }
+    .cart-drawer { position:absolute; top:0; right:0; width:min(420px,100%); height:100%; display:flex; flex-direction:column; padding:25px; transform:translateX(100%); background:var(--white); transition:transform .3s; }
+    .cart-overlay.open .cart-drawer { transform:translateX(0); }
+    .cart-heading { display:flex; align-items:center; justify-content:space-between; padding-bottom:18px; border-bottom:1px solid var(--line); }
+    .cart-heading h2 { margin:0; font-family:var(--display); font-size:21px; letter-spacing:-.05em; }
+    .close-cart { width:35px;height:35px;border:0;border-radius:50%;background:#f1f0eb;font-size:20px;cursor:pointer; }
+    .cart-items { flex:1; overflow:auto; }
+    .empty-cart { padding:50px 15px; color:var(--muted); text-align:center; font-size:13px; line-height:1.8; }
+    .cart-item { display:grid; grid-template-columns:64px 1fr auto; align-items:center; gap:13px; padding:17px 0; border-bottom:1px solid var(--line); }
+    .cart-thumb { width:64px;height:68px;display:grid;place-items:center;overflow:hidden;border-radius:3px;background:#eeece6; }
+    .cart-thumb img { width:100%;height:100%;object-fit:cover; }
+    .cart-item-name { margin-bottom:4px; font-size:12px; font-weight:700; }
+    .cart-item-price { color:var(--muted);font-size:10px; }
+    .quantity-controls { display:flex;align-items:center;gap:9px;margin-top:8px;font-size:11px; }
+    .quantity-controls button { width:21px;height:21px;border:1px solid var(--line);border-radius:50%;background:transparent;cursor:pointer; }
+    .remove-item { border:0;background:none;color:#9a6257;font-size:10px;cursor:pointer; }
+    .cart-summary { padding-top:17px;border-top:1px solid var(--line); }
+    .cart-summary-row { display:flex;justify-content:space-between;margin-bottom:12px;font-size:12px; }
+    .cart-summary small { display:block;margin:0 0 15px;color:var(--muted);font-size:10px; }
+    .checkout-button { width:100%;height:47px;border:0;border-radius:3px;background:var(--green);color:white;font-size:12px;font-weight:700;cursor:pointer; }
+    .checkout-form { display:grid;gap:11px;padding-top:16px;margin-top:15px;border-top:1px solid var(--line); }
+    .checkout-form h3 { margin:0;font-family:var(--display);font-size:15px;letter-spacing:-.03em; }
+    .checkout-form > p { margin:-5px 0 0;color:var(--muted);font-size:10px;line-height:1.5; }
+    .checkout-fields { display:grid;grid-template-columns:1fr 1fr;gap:9px; }
+    .checkout-field { display:grid;gap:5px;min-width:0; }
+    .checkout-field.full { grid-column:1/-1; }
+    .checkout-field label { color:#59655d;font-size:10px;font-weight:600; }
+    .checkout-field input { width:100%;height:37px;padding:0 9px;border:1px solid var(--line);border-radius:3px;outline:0;background:#fffefa;color:var(--ink);font-size:11px; }
+    .checkout-field input:focus { border-color:var(--green); }
+    .checkout-error { min-height:14px;margin:0;color:#a34638;font-size:10px;line-height:1.4; }
+    .checkout-form button { width:100%;height:45px;border:0;border-radius:3px;background:var(--green);color:white;font-size:11px;font-weight:700;cursor:pointer; }
+    .checkout-form button:disabled { opacity:.6;cursor:wait; }
+    .price-note { display:block;margin:-10px 0 19px;color:#7b847d;font-size:10px; }
+    .toast { position:fixed;z-index:60;right:24px;bottom:23px;max-width:calc(100% - 40px);padding:13px 17px;transform:translateY(20px);border-radius:3px;background:var(--ink);color:white;opacity:0;pointer-events:none;font-size:11px;transition:all .25s; }
+    .toast.show { transform:translateY(0);opacity:1; }
+    .order-notice { max-width:1172px;padding:17px 20px;margin:20px auto 0;border:1px solid #b7d2b4;border-radius:3px;background:#e8f2e5;color:#294b38;font-size:13px;line-height:1.6; }
+    .order-notice.error { border-color:#e5c1b8;background:#fbefeb;color:#873f32; }
+    [hidden] { display:none !important; }
+    @media (max-width:900px) {
+      .header-inner { gap:22px; padding:0 24px; }.main-nav { gap:16px; }
+      .hero { min-height:490px; padding:45px 24px 55px; gap:15px; }
+      .hero-art { min-height:370px; }.hero-art::before { width:280px;height:280px;right:5px;top:44px; }
+      .hero-phone { transform:scale(.88) rotate(8deg); }.phone-back { transform:scale(.88) rotate(-10deg);margin-left:180px; }
+      .product-grid { grid-template-columns:repeat(2,1fr); row-gap:26px; }
+      .product-image { height:290px; }.section { padding:75px 24px; }
+      .story-copy { padding:55px 30px; }.footer { padding-left:24px;padding-right:24px; }
+    }
+    @media (max-width:640px) {
+      .announcement { font-size:10px; }.header-inner { height:64px;padding:0 17px;gap:0; }
+      .brand { font-size:19px; }.main-nav { position:absolute;top:64px;left:0;right:0;display:none;flex-direction:column;align-items:stretch;gap:0;padding:9px 20px 15px;border-bottom:1px solid var(--line);background:var(--paper); }
+      .main-nav.open { display:flex; }.main-nav a { padding:12px 2px;border-bottom:1px solid var(--line); }
+      .header-actions { gap:8px; }.menu-toggle { display:grid; }.search-trigger { display:none; }
+      .hero { grid-template-columns:1fr;gap:31px;padding:48px 19px 32px; }
+      h1 { max-width:470px;font-size:clamp(46px,13vw,66px); }.hero-copy > p { font-size:13px; }
+      .hero-note { margin-top:27px; }.hero-art { min-height:355px; }.hero-art::before { width:265px;height:265px;top:33px;right:calc(50% - 152px); }
+      .hero-phone { transform:scale(.83) rotate(8deg); }.phone-back { margin-left:180px;transform:scale(.83) rotate(-10deg); }
+      .hero-sticker { right:9%;bottom:34px; }.benefits { grid-template-columns:repeat(2,1fr);row-gap:16px;padding:20px 14px; }
+      .benefit { justify-content:flex-start;padding-left:8px;font-size:10px; }.benefit:nth-child(3) { border-left:0; }
+      .section { padding:64px 18px; }.section-head { align-items:flex-start; }.section-head h2 { font-size:32px; }
+      .section-head > .all-link { margin-top:12px;font-size:10px; }.section-head p { max-width:220px;line-height:1.6; }
+      .product-tools { align-items:stretch; }.search-box { width:auto;flex:1; }.sort-select { max-width:122px;padding-right:20px;font-size:10px; }
+      .product-grid { gap:24px 12px; }.product-image { height:auto;aspect-ratio: .91; }
+      .product-name { font-size:14px; }.product-detail { min-height:22px;line-height:1.4; }
+      .product-bottom { align-items:flex-end; }.price { font-size:15px; }.old-price { display:block;margin:3px 0 0; }
+      .story-band { grid-template-columns:1fr; }.story-copy { padding:53px 22px 35px;justify-self:stretch; }.story-copy h2 { max-width:400px; }
+      .story-art { min-height:320px; }.reviews-section { padding-top:62px;padding-bottom:60px; }
+      .reviews-grid { grid-template-columns:1fr;gap:10px; }.review-card blockquote { min-height:auto; }
+      .newsletter { padding:48px 18px; }.newsletter-form { gap:5px; }.newsletter-form button { padding:0 11px; }
+      .footer { padding:40px 20px 15px; }.footer-top { grid-template-columns:1fr 1fr;gap:28px 20px; }.footer-about { grid-column:1/-1; }
+      .footer-bottom { flex-wrap:wrap;padding:14px 0; }.payment-list { order:3;width:100%; }
+    }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important;transition-duration:.01ms !important; } }
+  </style>
+</head>
+<body>
+  <div class="announcement"><strong>A little something for your next upgrade</strong>&nbsp; — Free delivery on every order</div>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#" aria-label="Goodphone home"><span class="brand-mark">V</span>VENUS VENTURES - Quality and Affordable Phones Joint</a>
+      <nav class="main-nav" id="mainNav" aria-label="Main navigation">
+        <a href="#shop">Shop phones</a>
+        <a href="#shop" data-nav-filter="Refurbished">Refurbished</a>
+        <a href="#story">Our kind of good</a>
+        <a href="#help">Need a hand?</a>
+      </nav>
+      <div class="header-actions">
+        <button class="icon-button search-trigger" aria-label="Jump to product search" onclick="document.getElementById('productSearch').focus();document.getElementById('shop').scrollIntoView({behavior:'smooth'})">
+          <svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.5 4.5"></path></svg>
+        </button>
+        <button class="icon-button menu-toggle" id="menuToggle" aria-label="Toggle menu" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+        </button>
+        <button class="icon-button" id="cartOpen" aria-label="Open shopping bag">
+          <svg viewBox="0 0 24 24"><path d="M5 8h14l1 12H4L5 8Z"></path><path d="M9 9V6a3 3 0 0 1 6 0v3"></path></svg>
+          <span class="cart-count" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="order-notice" id="orderNotice" role="status" aria-live="polite" hidden></div>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">A better way to upgrade</span>
+        <h1>Your next phone.<br><em>Found.</em></h1>
+        <p>Good phones, good prices, and the kind of help you wish every shop came with. Meet the phone you'll love having around.</p>
+        <a class="button" href="#shop">Find your phone <svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"></path></svg></a>
+        <a class="text-link" href="#story">Why Goodphone?</a>
+        <div class="hero-note"><div class="avatar-stack"><span class="avatar">J</span><span class="avatar">M</span><span class="avatar">A</span></div><span><strong>Real people. Real help.</strong> No phone-shop nonsense.</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a new phone">
+        <div class="phone-back"><div class="camera-bump"><i class="lens one"></i><i class="lens two"></i><i class="lens three"></i><i class="flash"></i></div></div>
+        <div class="hero-phone"><div class="hero-phone-screen"><div class="phone-island"></div><div class="screen-time">9:41</div></div></div>
+        <div class="hero-sticker"><div><span>20%</span> off your<br>first order</div></div>
+      </div>
+    </section>
+    <div class="benefit-strip">
+      <div class="benefits">
+        <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"></path><circle cx="7.5" cy="18" r="1.7"></circle><circle cx="17.5" cy="18" r="1.7"></circle></svg></span><span><strong>Free, quick delivery</strong>On every order</span></div>
+        <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7L4 8.5"></path><path d="M4 4v4.5h4.5M12 7v5l3 2"></path></svg></span><span><strong>30-day good-feel return</strong>Changed your mind? No fuss.</span></div>
+        <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><path d="M12 3 5 6v5c0 4.7 3 8 7 10 4-2 7-5.3 7-10V6l-7-3Z"></path><path d="m9 12 2 2 4-4"></path></svg></span><span><strong>One-year warranty</strong>On every single phone</span></div>
+        <div class="benefit"><span class="benefit-icon"><svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="13" rx="2"></rect><path d="M3 10h18M7 15h4"></path></svg></span><span><strong>Checkout, made secure</strong>Pay your way, safely</span></div>
+      </div>
+    </div>
+    <section class="section" id="shop">
+      <div class="section-head">
+        <div><span class="eyebrow">Good things, right here</span><h2>Meet the line-up</h2><p>Hand-picked phones. No endless scrolling required.</p></div>
+        <a class="all-link" href="#shop" id="showAllLink">See the whole lot <span>→</span></a>
+      </div>
+      <div class="category-row" id="categoryRow" aria-label="Filter phones by category">
+        <button class="filter-chip active" data-filter="All">All phones</button>
+        <button class="filter-chip" data-filter="New">Brand new</button>
+        <button class="filter-chip" data-filter="Refurbished">Refurbished</button>
+        <button class="filter-chip" data-filter="Apple">Apple</button>
+        <button class="filter-chip" data-filter="Samsung">Samsung</button>
+        <button class="filter-chip" data-filter="Google">Google</button>
+      </div>
+      <small class="price-note" id="priceNote">Prices shown in GHS · Fixed rate: 1 USD = GHS 12</small>
+      <div class="product-tools">
+        <label class="search-box"><svg viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.6"></circle><path d="m16 16 4.5 4.5"></path></svg><input id="productSearch" type="search" placeholder="Search phones..." aria-label="Search phones"></label>
+        <select class="sort-select" id="sortSelect" aria-label="Sort phones"><option value="featured">Sort: Featured</option><option value="low">Price: Low to high</option><option value="high">Price: High to low</option><option value="rating">Top rated</option></select>
+      </div>
+      <div class="product-grid" id="productGrid" aria-live="polite"></div>
+    </section>
+    <section class="story-band" id="story">
+      <div class="story-copy">
+        <span class="eyebrow">A shop with a softer side</span>
+        <h2>Great tech.<br>A little less waste.</h2>
+        <p>We think the best phone isn't always the newest one. Every refurbished phone we sell is carefully checked, cleaned up, and ready for a fresh start. Good for your pocket. Kinder to the planet.</p>
+        <a class="button" href="#shop" onclick="setTimeout(()=>selectCategory('Refurbished'),100)">Shop refurbished <svg viewBox="0 0 24 24"><path d="M4 12h15M13 5l7 7-7 7"></path></svg></a>
+      </div>
+      <div class="story-art" aria-label="Illustration of a refurbished phone"><div class="story-card"></div><div class="story-note">a second life<br>looks good on you</div></div>
+    </section>
+    <section class="section reviews-section">
+      <div class="section-head">
+        <div><span class="eyebrow">The nice things people say</span><h2>Word on the street</h2><p>Turns out buying a phone can actually be a good time.</p></div>
+        <div class="rating"><span class="stars">★★★★★</span><span>4.9 out of 5</span></div>
+      </div>
+      <div class="reviews-grid">
+        <article class="review-card"><span class="stars">★★★★★</span><blockquote>“The phone arrived the next day and honestly looks brand new. Lovely little note in the box, too.”</blockquote><div class="review-person"><span class="review-avatar">S</span><span><strong>Sam R.</strong>Verified customer</span></div></article>
+        <article class="review-card"><span class="stars">★★★★★</span><blockquote>“Someone actually helped me pick a phone that fit my budget. Imagine that. Really happy with it.”</blockquote><div class="review-person"><span class="review-avatar">T</span><span><strong>Taylor M.</strong>Verified customer</span></div></article>
+        <article class="review-card"><span class="stars">★★★★★</span><blockquote>“Easy checkout, no pushy upsells, and my refurbished iPhone is in brilliant condition. Five stars.”</blockquote><div class="review-person"><span class="review-avatar">J</span><span><strong>Jamie L.</strong>Verified customer</span></div></article>
+      </div>
+    </section>
+    <section class="newsletter">
+      <span class="eyebrow">Good news, occasionally</span>
+      <h2>A little note from us?</h2>
+      <p>New arrivals, honest advice, and the odd good deal. No inbox clutter, promise.</p>
+      <form class="newsletter-form" id="newsletterForm"><input type="email" placeholder="Your email address" aria-label="Your email address" required><button type="submit">Count me in</button></form>
+      <p class="newsletter-message" id="newsletterMessage" aria-live="polite"></p>
+    </section>
+  </main>
+  <footer class="footer" id="help">
+    <div class="footer-inner">
+      <div class="footer-top">
+        <div class="footer-about"><a class="brand" href="#"><span class="brand-mark">g</span>goodphone</a><p>Phones that make sense. People who give a damn. That's the whole idea.</p></div>
+        <div class="footer-column"><h3>The good stuff</h3><a href="#shop">Shop all phones</a><a href="#shop" data-nav-filter="Refurbished">Refurbished phones</a><a href="#shop">Accessories</a><a href="#shop">Gift cards</a></div>
+        <div class="footer-column"><h3>Here to help</h3><a href="mailto:ananeelvis214@gmail.com,ananeelvis778@gmail.com">Talk to a human</a><a href="#help">Delivery &amp; returns</a><a href="#help">Warranty information</a><a href="#help">FAQs</a></div>
+        <div class="footer-column"><h3>The important bits</h3><a href="#help">Privacy policy</a><a href="#help">Terms of service</a><a href="#help">Accessibility</a><a href="#story">Our story</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> VENUS VENTURES. Made for the long run.</span><div class="payment-list" aria-label="Accepted payment methods"><span>VISA</span><span>Mastercard</span><span>PayPal</span><span>Apple Pay</span></div><span>Made with a little extra care.</span></div>
+    </div>
+  </footer>
+  <div class="cart-overlay" id="cartOverlay" aria-hidden="true">
+    <aside class="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="cart-heading"><h2 id="cartTitle">Your bag <span id="cartItemCount">(0)</span></h2><button class="close-cart" id="cartClose" aria-label="Close shopping bag">×</button></div>
+      <div class="cart-items" id="cartItems"></div>
+      <div class="cart-summary" id="cartSummary"></div>
+    </aside>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script>
+    const products = [
+      { id: 1, brand: "Apple", name: "iPhone 15", detail: "128GB · Green · Unlocked", condition: "New", price: 699, oldPrice: 799, rating: 4.9, reviews: 128, badge: "A good all-rounder", color: "green", image: "https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=720&q=85" },
+      { id: 2, brand: "Samsung", name: "Galaxy S24", detail: "256GB · Onyx Black · Unlocked", condition: "New", price: 749, oldPrice: null, rating: 4.8, reviews: 96, badge: "Just landed", color: "black", image: "https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=720&q=85" },
+      { id: 3, brand: "Apple", name: "iPhone 14", detail: "128GB · Midnight · Excellent", condition: "Refurbished", price: 499, oldPrice: 599, rating: 4.9, reviews: 214, badge: "Refurbished · Excellent", color: "midnight", image: "https://images.unsplash.com/photo-1678685888221-cda773a3dcdb?auto=format&fit=crop&w=720&q=85" },
+      { id: 4, brand: "Google", name: "Pixel 8", detail: "128GB · Hazel · Unlocked", condition: "New", price: 549, oldPrice: null, rating: 4.7, reviews: 83, badge: "Staff favorite", color: "hazel", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=720&q=85" },
+      { id: 5, brand: "Samsung", name: "Galaxy S23", detail: "128GB · Cream · Excellent", condition: "Refurbished", price: 429, oldPrice: 549, rating: 4.8, reviews: 167, badge: "Refurbished · Excellent", color: "cream", image: "https://images.unsplash.com/photo-1610945264803-c22b62d2a7b3?auto=format&fit=crop&w=720&q=85" },
+      { id: 6, brand: "Apple", name: "iPhone 13", detail: "128GB · Blue · Very good", condition: "Refurbished", price: 379, oldPrice: 449, rating: 4.8, reviews: 309, badge: "Refurbished · Very good", color: "blue", image: "https://images.unsplash.com/photo-1603891128711-11b4b03bb138?auto=format&fit=crop&w=720&q=85" },
+      { id: 7, brand: "Google", name: "Pixel 8a", detail: "128GB · Aloe · Unlocked", condition: "New", price: 449, oldPrice: null, rating: 4.7, reviews: 71, badge: "Easy on the wallet", color: "aloe", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=720&q=85" },
+      { id: 8, brand: "Samsung", name: "Galaxy A55", detail: "128GB · Awesome Navy · Unlocked", condition: "New", price: 399, oldPrice: 449, rating: 4.6, reviews: 54, badge: "A lot for a little", color: "navy", image: "https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=720&q=85" }
+    ];
+    let activeFilter = "All";
+    let usdToGhsRate = 12;
+    let paymentsReady = false;
+    let paymentConfigLoaded = false;
+    let paymentConfigError = "Could not connect to the shop server. Start it with npm start, then reload this page.";
+    let cart = restoreCart();
+    let toastTimer;
+    const productGrid = document.getElementById("productGrid");
+    const cartOverlay = document.getElementById("cartOverlay");
+    const cartItems = document.getElementById("cartItems");
+
+    function formatGhs(usdAmount) {
+      const amount = usdAmount * usdToGhsRate;
+      return `GHS ${new Intl.NumberFormat("en-GH", { maximumFractionDigits: 2 }).format(amount)}`;
+    }
+    function restoreCart() {
+      try {
+        const saved = sessionStorage.getItem("goodphone-cart");
+        if (!saved) return [];
+        const parsed = JSON.parse(saved);
+        if (!Array.isArray(parsed)) return [];
+        return parsed.filter(item => item && Number.isInteger(item.id) &&
+          products.some(product => product.id === item.id) &&
+          Number.isInteger(item.quantity) && item.quantity > 0 && item.quantity <= 10);
+      } catch (error) {
+        console.error("Could not restore the saved shopping bag:", error);
+        return [];
+      }
+    }
+    function visibleProducts() {
+      const query = document.getElementById("productSearch").value.trim().toLowerCase();
+      const sort = document.getElementById("sortSelect").value;
+      let list = products.filter(product => {
+        const matchesFilter = activeFilter === "All" || product.brand === activeFilter || product.condition === activeFilter;
+        const matchesSearch = `${product.brand} ${product.name} ${product.detail} ${product.condition}`.toLowerCase().includes(query);
+        return matchesFilter && matchesSearch;
+      });
+      if (sort === "low") list.sort((a, b) => a.price - b.price);
+      if (sort === "high") list.sort((a, b) => b.price - a.price);
+      if (sort === "rating") list.sort((a, b) => b.rating - a.rating);
+      return list;
+    }
+    function renderProducts() {
+      const list = visibleProducts();
+      if (!list.length) {
+        productGrid.innerHTML = '<p class="no-results">No phones found. Try another name or filter and we’ll keep looking.</p>';
+        return;
+      }
+      productGrid.innerHTML = list.map(product => `<article class="product-card">
+        <div class="product-image">
+          <span class="product-badge ${product.oldPrice ? "sale" : ""}">${product.badge}</span>
+          <button class="heart-button" aria-label="Save ${product.name} to favorites" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10A4.6 4.6 0 0 1 12 6.2a4.6 4.6 0 0 1 8.8 2.6Z"></path></svg></button>
+          <img src="${product.image}" alt="${product.brand} ${product.name} smartphone" loading="lazy">
+        </div>
+        <div class="product-info"><div class="product-brand">${product.brand} · ${product.condition}</div><h3 class="product-name">${product.name}</h3><p class="product-detail">${product.detail}</p>
+        <div class="rating"><span class="stars">★★★★★</span><span>${product.rating}</span><span class="rating-count">(${product.reviews})</span></div>
+        <div class="product-bottom"><div><span class="price">${formatGhs(product.price)}</span>${product.oldPrice ? `<span class="old-price">${formatGhs(product.oldPrice)}</span>` : ""}</div>
+        <button class="add-button" aria-label="Add ${product.name} to bag" data-add="${product.id}"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"></path></svg></button></div></div></article>`).join("");
+    }
+    function selectCategory(filter) {
+      activeFilter = filter;
+      document.querySelectorAll(".filter-chip").forEach(chip => chip.classList.toggle("active", chip.dataset.filter === filter));
+      renderProducts();
+    }
+    function showToast(message) {
+      const toast = document.getElementById("toast");
+      toast.textContent = message;
+      toast.classList.add("show");
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove("show"), 2400);
+    }
+    function showOrderNotice(message, isError) {
+      const notice = document.getElementById("orderNotice");
+      notice.textContent = message;
+      notice.classList.toggle("error", isError);
+      notice.hidden = false;
+      notice.scrollIntoView({ behavior: "smooth", block: "center" });
+    }
+    function addToCart(id) {
+      const item = cart.find(entry => entry.id === id);
+      item ? item.quantity++ : cart.push({ id, quantity: 1 });
+      const product = products.find(entry => entry.id === id);
+      updateCart();
+      showToast(`${product.name} added to your bag`);
+    }
+    function updateCart() {
+      try {
+        sessionStorage.setItem("goodphone-cart", JSON.stringify(cart));
+      } catch (error) {
+        console.error("Could not save the shopping bag:", error);
+      }
+      const itemCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const total = cart.reduce((sum, item) => sum + products.find(product => product.id === item.id).price * item.quantity, 0);
+      document.getElementById("cartCount").textContent = itemCount;
+      document.getElementById("cartItemCount").textContent = `(${itemCount})`;
+      if (!itemCount) {
+        cartItems.innerHTML = '<div class="empty-cart">Your bag is having a quiet moment.<br>Let’s find it some company.</div>';
+        document.getElementById("cartSummary").innerHTML = "";
+        return;
+      }
+      cartItems.innerHTML = cart.map(item => {
+        const product = products.find(entry => entry.id === item.id);
+        return `<div class="cart-item"><div class="cart-thumb"><img src="${product.image}" alt=""></div><div><div class="cart-item-name">${product.name}</div><div class="cart-item-price">${formatGhs(product.price)} each</div><div class="quantity-controls"><button aria-label="Decrease ${product.name} quantity" data-quantity="${product.id}" data-change="-1">−</button><span>${item.quantity}</span><button aria-label="Increase ${product.name} quantity" data-quantity="${product.id}" data-change="1">+</button></div></div><button class="remove-item" data-remove="${product.id}">Remove</button></div>`;
+      }).join("");
+      document.getElementById("cartSummary").innerHTML = `<div class="cart-summary-row"><span>Subtotal</span><strong>${formatGhs(total)}</strong></div><small>Delivery is free. Taxes are not included.</small><button class="checkout-button" id="checkoutButton">Continue to checkout · ${formatGhs(total)}</button>`;
+    }
+    function openCart() {
+      cartOverlay.classList.add("open");
+      cartOverlay.setAttribute("aria-hidden", "false");
+      document.body.style.overflow = "hidden";
+      document.getElementById("cartClose").focus();
+    }
+    function closeCart() {
+      cartOverlay.classList.remove("open");
+      cartOverlay.setAttribute("aria-hidden", "true");
+      document.body.style.overflow = "";
+      document.getElementById("cartOpen").focus();
+    }
+    function showCheckoutForm() {
+      const summary = document.getElementById("cartSummary");
+      if (document.getElementById("checkoutForm")) return;
+      const checkoutButton = document.getElementById("checkoutButton");
+      if (!checkoutButton) return;
+      checkoutButton.remove();
+      summary.insertAdjacentHTML("beforeend", `<form class="checkout-form" id="checkoutForm">
+        <h3>Where should we send it?</h3>
+        <p>Enter your contact and delivery details to continue to secure Paystack checkout.</p>
+        <div class="checkout-fields">
+          <div class="checkout-field full"><label for="checkoutName">Full name</label><input id="checkoutName" name="name" autocomplete="name" maxlength="120" required></div>
+          <div class="checkout-field full"><label for="checkoutEmail">Email address</label><input id="checkoutEmail" name="email" type="email" autocomplete="email" maxlength="254" required></div>
+          <div class="checkout-field full"><label for="checkoutPhone">Phone number</label><input id="checkoutPhone" name="phone" type="tel" autocomplete="tel" maxlength="24" required></div>
+          <div class="checkout-field full"><label for="checkoutAddress">Delivery address</label><input id="checkoutAddress" name="address" autocomplete="street-address" maxlength="240" required></div>
+          <div class="checkout-field"><label for="checkoutCity">Town / city</label><input id="checkoutCity" name="city" autocomplete="address-level2" maxlength="120" required></div>
+          <div class="checkout-field"><label for="checkoutRegion">Region</label><input id="checkoutRegion" name="region" autocomplete="address-level1" maxlength="120" required></div>
+        </div>
+        <p class="checkout-error" id="checkoutError" aria-live="polite">${paymentsReady ? "" : paymentConfigError}</p>
+        <button type="submit">Pay securely with Paystack</button>
+      </form>`);
+      document.getElementById("checkoutForm").addEventListener("submit", beginCheckout);
+      document.getElementById("checkoutName").focus();
+    }
+    function setCheckoutError(message) {
+      const error = document.getElementById("checkoutError");
+      if (error) error.textContent = message;
+    }
+    async function beginCheckout(event) {
+      event.preventDefault();
+      const form = event.currentTarget;
+      if (!paymentConfigLoaded) await loadPaymentConfig();
+      if (!paymentsReady) {
+        setCheckoutError(paymentConfigError);
+        return;
+      }
+      const button = form.querySelector("button[type='submit']");
+      button.disabled = true;
+      button.textContent = "Connecting to Paystack...";
+      setCheckoutError("");
+      try {
+        const customer = Object.fromEntries(new FormData(form).entries());
+        const response = await fetch("/api/payments/initialize", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...customer, items: cart })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not start payment.");
+        const checkoutUrl = new URL(result.authorizationUrl);
+        if (checkoutUrl.protocol !== "https:" || checkoutUrl.hostname !== "checkout.paystack.com") {
+          throw new Error("The shop received an invalid Paystack checkout link.");
+        }
+        window.location.assign(checkoutUrl.toString());
+      } catch (error) {
+        setCheckoutError(error.message || "Could not connect to Paystack. Please try again.");
+        button.disabled = false;
+        button.textContent = "Pay securely with Paystack";
+      }
+    }
+    async function loadPaymentConfig() {
+      try {
+        const response = await fetch("/api/config");
+        const config = await response.json();
+        if (!response.ok || config.currency !== "GHS" || !Number.isFinite(Number(config.usdToGhsRate))) {
+          throw new Error("The shop returned invalid payment settings.");
+        }
+        usdToGhsRate = Number(config.usdToGhsRate);
+        paymentsReady = config.paymentsReady === true;
+        paymentConfigLoaded = true;
+        paymentConfigError = paymentsReady ? "" : "Online checkout is not configured yet. Add a valid Paystack secret key to the server's .env file.";
+        document.getElementById("priceNote").textContent = `Prices shown in GHS · Fixed rate: 1 USD = GHS ${usdToGhsRate}`;
+        renderProducts();
+        updateCart();
+      } catch (error) {
+        paymentConfigError = "Could not connect to the shop server. Start it with npm start, then reload this page.";
+        console.error("Could not load shop payment settings:", error);
+      }
+      paymentConfigLoaded = true;
+      if (!paymentsReady) setCheckoutError(paymentConfigError);
+    }
+    async function handlePaystackReturn() {
+      const params = new URLSearchParams(window.location.search);
+      const reference = params.get("reference") || params.get("trxref");
+      if (!reference) return;
+      try {
+        const response = await fetch(`/api/payments/verify?reference=${encodeURIComponent(reference)}`);
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not verify payment.");
+        if (result.status === "success") {
+          cart = [];
+          updateCart();
+          window.history.replaceState({}, document.title, window.location.pathname);
+          showOrderNotice(`Order ${result.orderNumber} is confirmed and paid. Thanks for shopping with us. We’ll be in touch about delivery.`, false);
+        } else {
+          showOrderNotice("Payment is not confirmed yet. Your bag is saved; contact us if you were charged.", true);
+        }
+      } catch (error) {
+        console.error("Could not verify the returned Paystack payment:", error);
+        showOrderNotice(`We couldn't verify order ${reference}. Your bag is saved; contact the shop before trying again.`, true);
+      }
+    }
+    document.getElementById("categoryRow").addEventListener("click", event => {
+      const chip = event.target.closest(".filter-chip");
+      if (chip) selectCategory(chip.dataset.filter);
+    });
+    document.querySelectorAll("[data-nav-filter]").forEach(link => link.addEventListener("click", () => {
+      selectCategory(link.dataset.navFilter);
+      document.getElementById("mainNav").classList.remove("open");
+    }));
+    document.getElementById("productSearch").addEventListener("input", renderProducts);
+    document.getElementById("sortSelect").addEventListener("change", renderProducts);
+    document.getElementById("showAllLink").addEventListener("click", () => selectCategory("All"));
+    productGrid.addEventListener("click", event => {
+      const addButton = event.target.closest("[data-add]");
+      const heart = event.target.closest(".heart-button");
+      if (addButton) addToCart(Number(addButton.dataset.add));
+      if (heart) {
+        const liked = heart.classList.toggle("liked");
+        heart.setAttribute("aria-pressed", String(liked));
+        showToast(liked ? "Saved to your favorites" : "Removed from your favorites");
+      }
+    });
+    cartItems.addEventListener("click", event => {
+      const quantityButton = event.target.closest("[data-quantity]");
+      const removeButton = event.target.closest("[data-remove]");
+      if (quantityButton) {
+        const id = Number(quantityButton.dataset.quantity);
+        const item = cart.find(entry => entry.id === id);
+        item.quantity += Number(quantityButton.dataset.change);
+        if (item.quantity <= 0) cart = cart.filter(entry => entry.id !== id);
+        updateCart();
+      }
+      if (removeButton) {
+        cart = cart.filter(entry => entry.id !== Number(removeButton.dataset.remove));
+        updateCart();
+      }
+    });
+    document.getElementById("cartSummary").addEventListener("click", event => {
+      if (event.target.closest("#checkoutButton")) showCheckoutForm();
+    });
+    document.getElementById("cartOpen").addEventListener("click", openCart);
+    document.getElementById("cartClose").addEventListener("click", closeCart);
+    cartOverlay.addEventListener("click", event => { if (event.target === cartOverlay) closeCart(); });
+    document.addEventListener("keydown", event => { if (event.key === "Escape" && cartOverlay.classList.contains("open")) closeCart(); });
+    document.getElementById("menuToggle").addEventListener("click", event => {
+      const nav = document.getElementById("mainNav");
+      const isOpen = nav.classList.toggle("open");
+      event.currentTarget.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.getElementById("newsletterForm").addEventListener("submit", event => {
+      event.preventDefault();
+      document.getElementById("newsletterMessage").textContent = "You’re on the list. Keep an eye on your inbox!";
+      event.currentTarget.reset();
+    });
+    document.getElementById("year").textContent = new Date().getFullYear();
+    renderProducts();
+    updateCart();
+    loadPaymentConfig();
+    handlePaystackReturn();
+  </script>
+</body>
+</html>

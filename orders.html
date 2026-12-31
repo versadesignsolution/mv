@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Orders — Goodphone</title>
+  <style>
+    :root { color-scheme: light; --ink:#1d2925; --muted:#68736d; --paper:#f5f3ef; --white:#fffefa; --green:#315d4c; --line:#e7e5de; }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:14px/1.55 "Segoe UI",Arial,sans-serif; }
+    header { padding:20px 24px; background:var(--green);color:white; }
+    .header-inner,main { width:min(1120px,100%);margin:auto; }
+    header .header-inner { display:flex;align-items:center;justify-content:space-between;gap:15px; }
+    header a { color:white;text-decoration:none;font-weight:700; }
+    header span { color:#d8ee8b;font-size:12px; }
+    main { padding:35px 24px 60px; }
+    h1 { margin:0;font-size:30px;letter-spacing:-.04em; }
+    .intro { margin:4px 0 23px;color:var(--muted); }
+    .toolbar { display:flex;gap:10px;align-items:center;margin-bottom:20px; }
+    .toolbar input,.toolbar select { min-height:40px;padding:0 11px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink); }
+    .toolbar input { flex:1;min-width:150px; }
+    .summary { display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px; }
+    .summary-card { padding:15px;border:1px solid var(--line);border-radius:5px;background:var(--white); }
+    .summary-card span { display:block;color:var(--muted);font-size:11px; }
+    .summary-card strong { display:block;margin-top:3px;font-size:22px; }
+    #message { min-height:23px;margin:0 0 10px;color:#9a4838;font-size:12px; }
+    #orderList { display:grid;gap:12px; }
+    .order-card { padding:20px;border:1px solid var(--line);border-radius:5px;background:var(--white); }
+    .order-top { display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line); }
+    .order-number { margin:0;font-size:16px;font-weight:700; }
+    .order-date { color:var(--muted);font-size:11px; }
+    .badges { display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px; }
+    .badge { padding:4px 8px;border-radius:20px;background:#eef0ea;color:#526054;font-size:10px;font-weight:700;text-transform:capitalize; }
+    .badge.paid,.badge.delivered { background:#e4f1e6;color:#276140; }
+    .badge.pending,.badge.processing,.badge.shipped { background:#fbf0d9;color:#806023; }
+    .badge.failed,.badge.cancelled { background:#fae9e5;color:#934839; }
+    .order-content { display:grid;grid-template-columns:1.1fr 1fr 1.2fr auto;gap:20px;padding:16px 0; }
+    .field-label { display:block;margin-bottom:4px;color:var(--muted);font-size:10px;text-transform:uppercase;letter-spacing:.08em; }
+    .order-content p { margin:0 0 5px;overflow-wrap:anywhere; }
+    .order-items { color:#45534b;font-size:12px; }
+    .order-total { font-weight:700;white-space:nowrap; }
+    .order-actions { display:flex;justify-content:flex-end;align-items:center;gap:8px;padding-top:12px;border-top:1px solid var(--line); }
+    .order-actions label { color:var(--muted);font-size:11px; }
+    .order-actions select,.order-actions button { min-height:36px;padding:0 10px;border:1px solid var(--line);border-radius:4px;background:var(--white);color:var(--ink); }
+    .order-actions button { border-color:var(--green);background:var(--green);color:#fff;font-weight:700;cursor:pointer; }
+    .order-actions button:disabled { opacity:.55;cursor:wait; }
+    .empty { padding:35px;border:1px dashed #d5d7cf;border-radius:5px;color:var(--muted);text-align:center; }
+    @media(max-width:720px) { main { padding:26px 16px 45px; }.summary { gap:7px; }.summary-card { padding:11px; }.summary-card strong { font-size:18px; }.order-content { grid-template-columns:1fr 1fr;gap:14px; }.order-top { flex-direction:column; }.badges { justify-content:flex-start; }.order-actions { justify-content:flex-start;flex-wrap:wrap; } }
+  </style>
+</head>
+<body>
+  <header><div class="header-inner"><a href="/">goodphone</a><span>Private order management</span></div></header>
+  <main>
+    <h1>Shop orders</h1>
+    <p class="intro">Review paid orders and update delivery progress. Customer and delivery details are private.</p>
+    <section class="summary" aria-label="Order summary">
+      <div class="summary-card"><span>All orders</span><strong id="totalCount">—</strong></div>
+      <div class="summary-card"><span>Paid · awaiting preparation</span><strong id="pendingCount">—</strong></div>
+      <div class="summary-card"><span>Paid revenue</span><strong id="revenue">—</strong></div>
+    </section>
+    <div class="toolbar">
+      <input id="search" type="search" placeholder="Search orders, names, email, phone…" aria-label="Search orders">
+      <select id="statusFilter" aria-label="Filter by status">
+        <option value="all">All statuses</option>
+        <option value="awaiting_payment">Awaiting payment</option>
+        <option value="pending">Paid · pending</option>
+        <option value="processing">Processing</option>
+        <option value="shipped">Shipped</option>
+        <option value="delivered">Delivered</option>
+        <option value="cancelled">Cancelled</option>
+      </select>
+    </div>
+    <p id="message" role="status" aria-live="polite"></p>
+    <section id="orderList" aria-live="polite"></section>
+  </main>
+  <script>
+    const orderList = document.getElementById("orderList");
+    let orders = [];
+
+    function element(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function amount(pesewas, currency) {
+      return `${currency} ${(pesewas / 100).toLocaleString("en-GH", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+    function statusBadge(text, className) {
+      return element("span", `badge ${className}`, text.replaceAll("_", " "));
+    }
+    function renderOrders() {
+      const query = document.getElementById("search").value.trim().toLowerCase();
+      const filter = document.getElementById("statusFilter").value;
+      const filtered = orders.filter(order => {
+        const status = order.fulfillmentStatus;
+        const searchable = `${order.orderNumber} ${order.reference} ${order.customer.name} ${order.customer.email} ${order.customer.phone}`.toLowerCase();
+        return (filter === "all" || status === filter) && searchable.includes(query);
+      });
+      orderList.replaceChildren();
+      if (!filtered.length) {
+        orderList.append(element("p", "empty", orders.length ? "No orders match those filters." : "No orders yet. Paid checkouts will show up here."));
+        return;
+      }
+      for (const order of filtered) {
+        const card = element("article", "order-card");
+        const top = element("div", "order-top");
+        const titleGroup = element("div");
+        titleGroup.append(element("p", "order-number", order.orderNumber));
+        titleGroup.append(element("span", "order-date", `Placed ${new Date(order.createdAt).toLocaleString()}`));
+        top.append(titleGroup);
+        const badges = element("div", "badges");
+        badges.append(statusBadge(order.paymentStatus === "success" ? "paid" : order.paymentStatus, order.paymentStatus === "success" ? "paid" : order.paymentStatus));
+        badges.append(statusBadge(order.fulfillmentStatus, order.fulfillmentStatus));
+        top.append(badges);
+
+        const content = element("div", "order-content");
+        const customer = element("div");
+        customer.append(element("span", "field-label", "Customer"));
+        customer.append(element("p", "", order.customer.name));
+        customer.append(element("p", "", order.customer.email));
+        customer.append(element("p", "", order.customer.phone));
+        const delivery = element("div");
+        delivery.append(element("span", "field-label", "Deliver to"));
+        delivery.append(element("p", "", order.customer.address));
+        delivery.append(element("p", "", `${order.customer.city}, ${order.customer.region}`));
+        const itemColumn = element("div");
+        itemColumn.append(element("span", "field-label", "Items"));
+        for (const item of order.orderItems) itemColumn.append(element("p", "order-items", `${item.quantity} × ${item.name}`));
+        const total = element("div");
+        total.append(element("span", "field-label", "Total"));
+        total.append(element("p", "order-total", amount(order.amountPesewas, order.currency)));
+        content.append(customer, delivery, itemColumn, total);
+
+        card.append(top, content);
+        if (order.paymentStatus === "success" && !["delivered", "cancelled"].includes(order.fulfillmentStatus)) {
+          const actions = element("div", "order-actions");
+          const label = element("label", "", "Update delivery:");
+          const select = document.createElement("select");
+          select.setAttribute("aria-label", `New delivery status for ${order.orderNumber}`);
+          const transitions = {
+            pending: ["processing", "cancelled"],
+            processing: ["shipped", "cancelled"],
+            shipped: ["delivered"]
+          };
+          for (const status of transitions[order.fulfillmentStatus] || []) {
+            const option = document.createElement("option");
+            option.value = status;
+            option.textContent = status.replaceAll("_", " ");
+            select.append(option);
+          }
+          const save = element("button", "", "Save status");
+          save.type = "button";
+          save.addEventListener("click", () => updateStatus(order.reference, select.value, save));
+          actions.append(label, select, save);
+          card.append(actions);
+        }
+        orderList.append(card);
+      }
+    }
+    async function loadOrders() {
+      const message = document.getElementById("message");
+      try {
+        const response = await fetch("/api/admin/orders", { cache: "no-store" });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not load orders.");
+        orders = result.orders;
+        document.getElementById("totalCount").textContent = orders.length;
+        document.getElementById("pendingCount").textContent = orders.filter(order => order.paymentStatus === "success" && order.fulfillmentStatus === "pending").length;
+        const paidTotal = orders.filter(order => order.paymentStatus === "success").reduce((sum, order) => sum + order.amountPesewas, 0);
+        document.getElementById("revenue").textContent = amount(paidTotal, orders[0]?.currency || "GHS");
+        message.textContent = "";
+        renderOrders();
+      } catch (error) {
+        message.textContent = error.message;
+        orderList.replaceChildren(element("p", "empty", "Sign in to the protected orders page, then reload it."));
+      }
+    }
+    async function updateStatus(reference, fulfillmentStatus, button) {
+      button.disabled = true;
+      document.getElementById("message").textContent = "";
+      try {
+        const response = await fetch(`/api/admin/orders/${encodeURIComponent(reference)}`, {
+          method: "PATCH",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ fulfillmentStatus })
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Could not update this order.");
+        document.getElementById("message").textContent = `Order ${result.order.orderNumber} updated to ${fulfillmentStatus}.`;
+        await loadOrders();
+      } catch (error) {
+        document.getElementById("message").textContent = error.message;
+        button.disabled = false;
+      }
+    }
+    document.getElementById("search").addEventListener("input", renderOrders);
+    document.getElementById("statusFilter").addEventListener("change", renderOrders);
+    loadOrders();
+  </script>
+</body>
+</html>
